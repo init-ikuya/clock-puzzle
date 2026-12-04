@@ -1,0 +1,9 @@
+name = "ClockPuzzle"
+defaultTargets = ["ClockPuzzle", "Examples"]
+
+[[lean_lib]]
+name = "ClockPuzzle"
+
+[[lean_lib]]
+name = "Examples"
+roots = ["ClockPuzzle.Examples"]
