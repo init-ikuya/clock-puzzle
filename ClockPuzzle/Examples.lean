@@ -1,4 +1,4 @@
-import ClockPuzzle.Proofs
+import ClockPuzzle.Game
 
 namespace ClockPuzzle
 
@@ -14,6 +14,15 @@ example : dfsSolutions [2, 2, 2, 2] = [] := by decide
 example : dfsSolutions [1, 1] = [[0, 1], [1, 0]] := by decide
 example : dfsSolutions [] = [] := by decide
 
+example : WinningPlay exampleBoard [1, 0, 3, 4, 2, 5] := by
+  apply (winningPlay_iff_isSolution _ _).mpr
+  decide
+
+example : ¬ WinningPlay exampleBoard [1, 0, 3, 4, 2, 4] := by
+  intro h
+  have hv := (winningPlay_iff_isSolution _ _).mp h
+  contradiction
+
 #eval dfsSolutions exampleBoard
 #eval (candidates 2 5).all fun digits =>
   let board := digits.map (· + 1)
@@ -24,7 +33,7 @@ example : dfsSolutions [] = [] := by decide
 
 /-- A fully checked example: this board has no accepted solution. -/
 example : ¬ ∃ path, isSolution [2, 2, 2, 2] path = true := by
-  apply (dfs_empty_iff [2, 2, 2, 2]).mp
+  apply (dfsSolutions_empty_iff [2, 2, 2, 2]).mp
   decide
 
 /- Compare the old duplicate check with `Nodup` on all short paths. -/

@@ -1,1 +1,1 @@
-import ClockPuzzle.Proofs
+import ClockPuzzle.Game

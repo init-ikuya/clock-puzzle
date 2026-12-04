@@ -8,7 +8,7 @@ theorem solutions_sound (board : Board) (path : List Nat)
   simp only [solutions, List.mem_filter] at h
   exact h.2
 
-theorem dfs_solutions_sound (board : Board) (path : List Nat)
+theorem dfsSolutions_sound (board : Board) (path : List Nat)
     (h : path ∈ dfsSolutions board) : isSolution board path = true := by
   simp only [dfsSolutions, List.mem_filter] at h
   exact h.2
@@ -59,7 +59,7 @@ theorem search_complete (board : Board) (todo : List Nat) :
 
 
 /-- Every path accepted by the solution checker is returned by the DFS solver. -/
-theorem dfs_solutions_complete (board : Board) (path : List Nat)
+theorem dfsSolutions_complete (board : Board) (path : List Nat)
     (h : isSolution board path = true) : path ∈ dfsSolutions board := by
   have parts := h
   simp [isSolution] at parts
@@ -86,24 +86,24 @@ theorem dfs_solutions_complete (board : Board) (path : List Nat)
 
 
 /-- The solver returns precisely the paths accepted by the solution checker. -/
-theorem dfs_solutions_iff (board : Board) (path : List Nat) :
+theorem dfsSolutions_iff (board : Board) (path : List Nat) :
     path ∈ dfsSolutions board ↔ isSolution board path = true := by
   constructor
-  · exact dfs_solutions_sound board path
-  · exact dfs_solutions_complete board path
+  · exact dfsSolutions_sound board path
+  · exact dfsSolutions_complete board path
 
 /-- An empty result means that the checker accepts no solution, and conversely. -/
-theorem dfs_empty_iff (board : Board) :
+theorem dfsSolutions_empty_iff (board : Board) :
     dfsSolutions board = [] ↔ ¬ ∃ path, isSolution board path = true := by
   constructor
   · intro hempty ⟨path, hvalid⟩
-    have hmem := dfs_solutions_complete board path hvalid
+    have hmem := dfsSolutions_complete board path hvalid
     simp [hempty] at hmem
   · intro hnone
     cases hresult : dfsSolutions board with
     | nil => rfl
     | cons path rest =>
       have hmem : path ∈ dfsSolutions board := by simp [hresult]
-      exact False.elim (hnone ⟨path, dfs_solutions_sound board path hmem⟩)
+      exact False.elim (hnone ⟨path, dfsSolutions_sound board path hmem⟩)
 
 end ClockPuzzle
