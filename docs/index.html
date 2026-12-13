@@ -15,10 +15,18 @@
     <section class="intro"><p class="eyebrow">ROUND THE CLOCK</p><h1>数字をたどって、<br><span>時計をひとめぐり。</span></h1><p class="lead">数字の分だけ進んで、すべての数字を消そう。<br>次に進める場所は、時計回りと反時計回りの２つ。</p></section>
     <section class="game-panel" aria-label="時計パズル">
       <div class="game-head"><div><p class="label">CLOCK FACE</p><h2>時計盤 <span id="board-size"></span></h2></div><div class="progress"><span id="progress-text">0 / 0</span><span>消した数字</span></div></div>
-      <div class="board-wrap"><div class="board" id="board" role="group" aria-label="時計盤"></div><div class="board-center" aria-hidden="true"><span>◷</span><small>FIND YOUR WAY</small></div></div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="group" aria-label="時計盤"></div>
+        <svg class="move-arrows" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5283b2" /></marker></defs>
+          <path id="clockwise-arrow" class="move-arrow clockwise" marker-end="url(#arrowhead)" style="display:none" />
+          <path id="counterclockwise-arrow" class="move-arrow counterclockwise" marker-end="url(#arrowhead)" style="display:none" />
+        </svg>
+        <div class="board-center" aria-hidden="true"><div id="center-default" class="center-default"><span>◷</span><small>FIND YOUR WAY</small></div><div id="clear-banner" class="clear-banner" hidden><strong>クリア！</strong><small>ALL CLEAR</small></div></div>
+      </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="toolbar"><button class="button secondary" id="undo" type="button">一手戻す</button><button class="button secondary" id="restart" type="button">最初から</button></div>
-      <div class="celebration" id="celebration" hidden><p class="label">WELL DONE!</p><h3>クリア、おめでとう！</h3><p id="result"></p><div class="share-actions"><a class="button primary" id="share-x" target="_blank" rel="noopener noreferrer">Xで結果をシェア</a><button class="button secondary" id="copy-link" type="button">問題のリンクをコピー</button></div><p class="copy-status" id="copy-status" role="status"></p></div>
+      <div class="celebration" id="celebration" hidden><p class="label">WELL DONE!</p><h3>クリア！ おめでとう！</h3><p id="result"></p><div class="share-actions"><a class="button primary" id="share-x" target="_blank" rel="noopener noreferrer">Xで結果をシェア</a><button class="button secondary" id="copy-link" type="button">問題のリンクをコピー</button></div><p class="copy-status" id="copy-status" role="status"></p></div>
     </section>
     <section class="settings"><div><p class="label">NEW PUZZLE</p><h2>次の時計に挑戦</h2><p>サイズを選んで、新しい問題を作ります。</p></div><div class="settings-controls"><label for="size">数字の数</label><select id="size"><option value="6">6個</option><option value="9">9個</option><option value="12">12個</option><option value="13">13個</option></select><button class="button primary" id="new-game" type="button">新しい問題</button></div></section>
     <section class="how-to"><p class="label">HOW TO PLAY</p><h2>遊び方</h2><ol><li><b>最初は、好きな数字から。</b><span>どの位置からでも始められます。</span></li><li><b>選んだ数字の分だけ進む。</b><span>時計回りか反時計回りに、元の位置から数えます。</span></li><li><b>すべての数字を消せたらクリア。</b><span>すでに消した位置は選べません。行き詰まったら戻ってやり直せます。</span></li></ol></section>

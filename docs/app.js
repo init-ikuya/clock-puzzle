@@ -1,7 +1,7 @@
 import { availableMoves, generateBoard, parseBoard, playMove } from './game.js';
 
 const $ = id => document.getElementById(id);
-const elements = Object.fromEntries(['board', 'board-size', 'progress-text', 'status', 'undo', 'restart', 'celebration', 'result', 'share-x', 'copy-link', 'copy-status', 'size', 'new-game'].map(id => [id, $(id)]));
+const elements = Object.fromEntries(['board', 'board-size', 'progress-text', 'status', 'undo', 'restart', 'celebration', 'result', 'share-x', 'copy-link', 'copy-status', 'size', 'new-game', 'clockwise-arrow', 'counterclockwise-arrow', 'center-default', 'clear-banner'].map(id => [id, $(id)]));
 const supplied = new URL(location.href).searchParams.get('board');
 let board = supplied ? parseBoard(supplied) : null;
 let badLink = supplied !== null && !board;
@@ -24,11 +24,33 @@ function formatTime(seconds) { return `${Math.floor(seconds / 60)}分${String(se
 function stopTimer() { if (timer !== null) clearInterval(timer); timer = null; }
 function reset() { path = []; startedAt = null; completedAt = null; stopTimer(); elements['copy-status'].textContent = ''; render(); }
 
+function renderArrows(possible, done) {
+  const current = path.at(-1);
+  for (const [id, direction] of [['clockwise-arrow', 1], ['counterclockwise-arrow', -1]]) {
+    const arrow = elements[id];
+    const destination = current === undefined ? -1 : (current + direction * board[current] + board.length) % board.length;
+    const visible = !done && possible.includes(destination);
+    arrow.style.display = visible ? '' : 'none';
+    if (!visible) continue;
+    // The nodes lie on a circle of radius 40 in the SVG's 100×100 viewBox.
+    const angle = index => 2 * Math.PI * index / board.length - Math.PI / 2;
+    const point = a => [50 + 40 * Math.cos(a), 50 + 40 * Math.sin(a)];
+    // Leave room for the circular buttons at either end of the arc.
+    const gap = Math.min(0.15, Math.PI * board[current] / (2 * board.length));
+    const [x1, y1] = point(angle(current) + direction * gap);
+    const [x2, y2] = point(angle(current) + direction * (2 * Math.PI * board[current] / board.length - gap));
+    arrow.setAttribute('d', `M ${x1} ${y1} A 40 40 0 0 ${direction === 1 ? 1 : 0} ${x2} ${y2}`);
+  }
+}
+
 function render() {
   const possible = availableMoves(board, path);
   const done = path.length === board.length;
   const stuck = path.length > 0 && possible.length === 0 && !done;
   const visited = new Set(path);
+  renderArrows(possible, done);
+  elements['center-default'].hidden = done;
+  elements['clear-banner'].hidden = !done;
   elements.board.replaceChildren();
   board.forEach((value, index) => {
     const angle = (2 * Math.PI * index / board.length) - Math.PI / 2;
@@ -58,10 +80,10 @@ function render() {
   elements.undo.disabled = path.length === 0;
   elements.restart.disabled = path.length === 0;
   elements.celebration.hidden = !done;
-  if (done) elements.status.textContent = 'すべての数字を消しました！';
+  if (done) elements.status.textContent = 'クリア！ すべての数字を消しました！';
   else if (stuck) elements.status.textContent = '行き詰まりました。一手戻して別の道を試してみよう。';
   else if (path.length === 0) elements.status.textContent = badLink ? '共有された盤面を読み取れなかったため、新しい問題を用意しました。' : 'まずは好きな数字を選んでください。';
-  else elements.status.textContent = '光っている数字を選んでください。';
+  else elements.status.textContent = '矢印の先にある数字を選んでください。';
   if (done) {
     updateTime();
     const message = `時計パズル（${board.length}個）を ${formatTime(elapsed())} でクリア！ あなたも挑戦してみませんか？ #時計パズル`;
