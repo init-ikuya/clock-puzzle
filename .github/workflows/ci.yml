@@ -32,6 +32,7 @@ jobs:
         with:
           node-version: 22
       - name: Test browser puzzle
+        working-directory: web
         run: npm test
 
   deploy:
