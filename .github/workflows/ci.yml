@@ -20,6 +20,9 @@ jobs:
       - uses: actions/checkout@v6
       - name: Build and verify Lean proofs
         uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: --wfail
 
   browser:
     runs-on: ubuntu-latest
