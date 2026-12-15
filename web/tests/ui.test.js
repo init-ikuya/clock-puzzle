@@ -16,7 +16,7 @@ test('play a shared puzzle, undo, complete it and construct a share link', async
   globalThis.document = { getElementById: id => elements[id], createElement: () => new Element() };
   globalThis.location = { href: 'https://example.com/clock-puzzle/?board=3%2C1%2C3%2C1%2C2%2C3' };
   globalThis.history = { replaceState: (_state, _title, url) => { location.href = url; } };
-  await import('../docs/app.js');
+  await import('../app.js');
   assert.equal(elements.board.children.length, 6);
   assert.equal(elements['clockwise-arrow'].style.display, 'none');
   elements.board.children[1].click();

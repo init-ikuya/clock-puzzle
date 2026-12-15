@@ -48,8 +48,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - name: Prepare public site
+        run: |
+          mkdir -p _site
+          cp web/index.html web/style.css web/app.js web/game.js _site/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: docs
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

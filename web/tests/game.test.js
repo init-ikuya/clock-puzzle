@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { availableMoves, generateBoard, nextPositions, parseBoard, playMove, validateBoard } from '../docs/game.js';
+import { availableMoves, generateBoard, nextPositions, parseBoard, playMove, validateBoard } from '../game.js';
 
 test('game example follows each valid jump and covers the board', () => {
   const board = [3, 1, 3, 1, 2, 3];
