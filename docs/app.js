@@ -32,14 +32,14 @@ function renderArrows(possible, done) {
     const visible = !done && possible.includes(destination);
     arrow.style.display = visible ? '' : 'none';
     if (!visible) continue;
-    // The nodes lie on a circle of radius 40 in the SVG's 100×100 viewBox.
+    // Nodes are centered at radius 40; draw the arrow outside their edges.
     const angle = index => 2 * Math.PI * index / board.length - Math.PI / 2;
-    const point = a => [50 + 40 * Math.cos(a), 50 + 40 * Math.sin(a)];
-    // Leave room for the circular buttons at either end of the arc.
-    const gap = Math.min(0.15, Math.PI * board[current] / (2 * board.length));
+    const radius = 52;
+    const point = a => [50 + radius * Math.cos(a), 50 + radius * Math.sin(a)];
+    const gap = 0.04;
     const [x1, y1] = point(angle(current) + direction * gap);
     const [x2, y2] = point(angle(current) + direction * (2 * Math.PI * board[current] / board.length - gap));
-    arrow.setAttribute('d', `M ${x1} ${y1} A 40 40 0 0 ${direction === 1 ? 1 : 0} ${x2} ${y2}`);
+    arrow.setAttribute('d', `M ${x1} ${y1} A ${radius} ${radius} 0 0 ${direction === 1 ? 1 : 0} ${x2} ${y2}`);
   }
 }
 
@@ -62,7 +62,7 @@ function render() {
     button.className = `node${selected ? ' visited' : ''}${allowed ? ' available' : ''}${current ? ' current' : ''}`;
     button.style.left = `${50 + 40 * Math.cos(angle)}%`;
     button.style.top = `${50 + 40 * Math.sin(angle)}%`;
-    button.textContent = selected ? '✓' : String(value);
+    button.textContent = String(value);
     button.disabled = !allowed;
     button.setAttribute('aria-label', `位置${index}、数字${value}${selected ? '、選択済み' : allowed ? '、選択可能' : '、選択不可'}`);
     button.addEventListener('click', () => {

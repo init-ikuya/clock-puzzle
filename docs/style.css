@@ -40,3 +40,6 @@ footer{color:#a8bad0}footer a{color:#a8d5f3}
 .clear-banner small{color:#f2cf89}
 .celebration{background:#3b3020;border-color:#a17a39}
 .celebration h3{color:#ffe2a1}.celebration p:not(.label){color:#f0dbb3}
+
+/* Leave room around the clock for arrows outside the numbered buttons. */
+.board-wrap{width:min(calc(100% - 48px),440px);margin:20px auto}

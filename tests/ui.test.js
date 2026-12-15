@@ -22,10 +22,12 @@ test('play a shared puzzle, undo, complete it and construct a share link', async
   elements.board.children[1].click();
   assert.equal(elements['clockwise-arrow'].style.display, '');
   assert.equal(elements['counterclockwise-arrow'].style.display, '');
-  assert.match(elements['clockwise-arrow'].d, / A 40 40 0 0 1 /);
-  assert.match(elements['counterclockwise-arrow'].d, / A 40 40 0 0 0 /);
+  assert.match(elements['clockwise-arrow'].d, / A 52 52 0 0 1 /);
+  assert.match(elements['counterclockwise-arrow'].d, / A 52 52 0 0 0 /);
   assert.equal(elements['progress-text'].textContent, '1 / 6');
   assert.equal(elements.board.children[1].disabled, true);
+  assert.equal(elements.board.children[1].textContent, '1');
+  assert.match(elements.board.children[1].className, /visited/);
   assert.equal(elements.board.children[2].disabled, false);
   elements.undo.click();
   assert.equal(elements['progress-text'].textContent, '0 / 6');
